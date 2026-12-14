@@ -1,0 +1,58 @@
+/* Celular y accesibilidad: táctil, tamaños, movimiento reducido. Va al final para ganar a lo anterior. */
+@media (max-width:640px) {
+  .accesos { grid-template-columns:1fr; }
+  #vista-portada .slide { padding:1.5rem 1rem 6.5rem; }
+  .taller { grid-template-columns:1fr; }
+  .barra { flex-wrap:wrap; gap:.15rem; padding:.5rem .5rem .9rem; }
+  #buscador { order:1; flex-basis:100%; }
+  .marca { margin-right:auto; font-size:1rem; }
+  .slide { padding:1.5rem 1.25rem 6.5rem; min-height:320px; }
+  .slide .arte { width:36%; }
+  .flecha { top:auto; bottom:48px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+}
+html { scrollbar-gutter:stable; }
+body:has(dialog[open]) { overflow:hidden; }
+.ofertas, .foto, .lateral { touch-action:pan-y; }
+dialog { overscroll-behavior:contain; }
+dialog:not(.lateral) { max-height:min(92dvh, 820px); overflow-y:auto; }
+.lateral { overflow-y:auto; }
+.puntos button { width:34px; height:28px; padding:0; background:none; border:0; min-height:0; }
+.puntos button::before { content:""; display:block; width:26px; height:8px; margin:auto; background:#77787d; }
+.puntos button[aria-current="true"] { background:none; }
+.puntos button[aria-current="true"]::before { background:var(--pintura); }
+.puntos button:hover:not(:disabled) { translate:none; box-shadow:none; }
+#cookies { padding-bottom:max(.75rem, env(safe-area-inset-bottom)); }
+#fono { bottom:calc(1rem + env(safe-area-inset-bottom)); }
+#subir { bottom:calc(6.5rem + env(safe-area-inset-bottom)); }
+@media (hover:none) {
+  .marcas { opacity:1; }
+}
+@media (pointer:coarse) {
+  .flecha { display:none; }
+  :where(button, select, input[type="search"]) { min-height:44px; }
+  .favorito, .cantidad button:not(.enlace), .cerrar, .icono, .flecha { min-height:0; }
+  .favorito, .cantidad button:not(.enlace) { width:44px; height:44px; }
+  .miniaturas button { min-height:52px; }
+  #opciones span { padding:.6rem 1rem; }
+}
+@media (max-width:640px) {
+  .filtros { gap:.5rem; }
+  #categorias { flex:1 1 100%; flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; margin-inline:-1rem; padding:.3rem 1rem .5rem; }
+  #categorias button { flex:none; scroll-snap-align:start; }
+  .taller { grid-template-columns:1fr; }
+  .mesa { padding:1rem; }
+  #fono span { display:none; }
+}
+/* Sin efectos de "hover" en pantallas táctiles (se quedaban pegados al tocar) */
+@media (hover:none) {
+  button:hover:not(:disabled), select:hover { translate:none; box-shadow:none; }
+  button.foto:hover:not(:disabled) { rotate:none; box-shadow:none; }
+  button.foto:hover .arte { scale:1; }
+  .accesos a:hover { background:none; color:inherit; }
+}
+@supports (appearance: base-select) {
+  select { display:inline-flex; align-items:center; justify-content:space-between; }
+}

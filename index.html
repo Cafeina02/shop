@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Merch estampada: poleras, polerones, tazones y más.">
+  <title>Street Supply</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/portada.css">
+  <link rel="stylesheet" href="css/tienda.css">
+  <link rel="stylesheet" href="css/carrito.css">
+  <link rel="stylesheet" href="css/probador.css">
+  <link rel="stylesheet" href="css/guia.css">
+  <link rel="stylesheet" href="css/movil.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/nucleo/util.js" defer></script>
+  <script src="js/nucleo/ui.js" defer></script>
+  <script src="js/datos/productos.js" defer></script>
+  <script src="js/datos/prendas.js" defer></script>
+  <script src="js/datos/textos.js" defer></script>
+  <script src="js/app/busqueda.js" defer></script>
+  <script src="js/app/estampado.js" defer></script>
+  <script src="js/app/imagen.js" defer></script>
+  <script src="js/app/tienda.js" defer></script>
+  <script src="js/app/portada.js" defer></script>
+  <script src="js/app/carrito.js" defer></script>
+  <script src="js/app/probador.js" defer></script>
+  <script src="js/app/dialogos.js" defer></script>
+  <script src="js/app/guia.js" defer></script>
+  <script src="js/app/rutas.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h12"/></g></symbol>
+    <symbol id="i-buscar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+    <symbol id="i-tema" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></g></symbol>
+    <symbol id="i-carrito" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></g></symbol>
+    <symbol id="i-perfil" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9.5" r="3.5"/><path d="M5.5 19c1.5-3 4-4 6.5-4s5 1 6.5 4"/></g></symbol>
+    <symbol id="i-corazon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.500C21 14.500 12 20 12 20z"/></g></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+    <symbol id="i-izq" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></g></symbol>
+    <symbol id="i-der" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></g></symbol>
+    <symbol id="i-arriba" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></g></symbol>
+    <symbol id="a-polera" viewBox="0 0 120 120"><g fill="currentColor"><path d="M40 16 12 30l9 22 13-5v57h52V47l13 5 9-22-28-14c-4 12-36 12-40 0z"/></g><rect x="46" y="50" width="28" height="28" fill="#f2b705"/><path d="M50 73l20 -18" stroke="#232427" stroke-width="4"/></symbol>
+    <symbol id="a-poleron" viewBox="0 0 120 120"><g fill="currentColor"><path d="M42 22c2-20 34-20 36 0l20 10 12 62-17 3-9-40v49H36V57l-9 40-17-3 12-62z"/></g><rect x="47" y="50" width="26" height="24" fill="#f2b705"/><path d="M51 69l18 -14" stroke="#232427" stroke-width="4"/></symbol>
+    <symbol id="a-tazon" viewBox="0 0 120 120"><g fill="currentColor"><path d="M20 30h62v58q0 12-12 12H32q-12 0-12-12z"/><path d="M82 42h8a20 20 0 0 1 0 40h-8V71h7a9 9 0 0 0 0-18h-7z"/></g><rect x="35" y="48" width="32" height="32" fill="#f2b705"/><path d="M39 75l24 -22" stroke="#232427" stroke-width="4"/></symbol>
+    <symbol id="a-bolsa" viewBox="0 0 120 120"><g fill="currentColor"><path d="M24 44h72l6 62H18z"/><path d="M40 52V32a20 20 0 0 1 40 0v20h-8V32a12 12 0 0 0-24 0v20z"/></g><rect x="44" y="62" width="32" height="30" fill="#f2b705"/><path d="M48 87l24 -20" stroke="#232427" stroke-width="4"/></symbol>
+    <symbol id="a-jockey" viewBox="0 0 120 120"><g fill="currentColor"><path d="M22 78c0-60 76-60 76 0z"/><path d="M60 78h46q10 12-4 14-24 2-42-14z"/></g><rect x="46" y="50" width="28" height="20" fill="#f2b705"/><path d="M50 65l20 -10" stroke="#232427" stroke-width="4"/></symbol>
+    <symbol id="a-stickers" viewBox="0 0 120 120"><g fill="currentColor"><path d="M18 22h54v54H18z" transform="rotate(-10 45 49)"/><circle cx="76" cy="76" r="30"/></g><rect x="60" y="62" width="32" height="28" fill="#f2b705"/><path d="M64 85l24 -18" stroke="#232427" stroke-width="4"/></symbol>
+    <symbol id="a-polera-espalda" viewBox="0 0 120 120"><g fill="currentColor"><path d="M40 16 12 30l9 22 13-5v57h52V47l13 5 9-22-28-14c-4 5-36 5-40 0z"/></g><rect x="42" y="36" width="36" height="48" fill="#f2b705"/><path d="M46 50.4h28M46 62.400000000000006h28M46 74.4h16.8" stroke="#232427" stroke-width="3"/></symbol>
+    <symbol id="a-polera-izq" viewBox="0 0 120 120"><g fill="currentColor"><path d="M48 16h24l12 30-2 58H40l-3-58z"/></g><path d="M52 30h18l4 26H48z" fill="none" stroke="#232427" stroke-opacity=".35" stroke-width="3"/><circle cx="61" cy="44" r="6" fill="#f2b705"/></symbol>
+    <symbol id="a-polera-der" viewBox="0 0 120 120"><g transform="matrix(-1 0 0 1 120 0)"><g fill="currentColor"><path d="M48 16h24l12 30-2 58H40l-3-58z"/></g><path d="M52 30h18l4 26H48z" fill="none" stroke="#232427" stroke-opacity=".35" stroke-width="3"/></g><rect x="52" y="42" width="14" height="6" fill="#f2b705"/></symbol>
+    <symbol id="a-poleron-espalda" viewBox="0 0 120 120"><g fill="currentColor"><path d="M42 22c2-20 34-20 36 0l20 10 12 62-17 3-9-40v49H36V57l-9 40-17-3 12-62z"/></g><rect x="43" y="46" width="34" height="40" fill="#f2b705"/><path d="M47 58.0h26M47 68.0h26M47 78.0h15.6" stroke="#232427" stroke-width="3"/></symbol>
+    <symbol id="a-poleron-izq" viewBox="0 0 120 120"><g fill="currentColor"><path d="M46 24c0-24 36-22 34 4l6 22-2 56H40l-2-56z"/></g><path d="M52 30h18l4 60H48z" fill="none" stroke="#232427" stroke-opacity=".35" stroke-width="3"/><circle cx="61" cy="50" r="6" fill="#f2b705"/></symbol>
+    <symbol id="a-poleron-der" viewBox="0 0 120 120"><g transform="matrix(-1 0 0 1 120 0)"><g fill="currentColor"><path d="M46 24c0-24 36-22 34 4l6 22-2 56H40l-2-56z"/></g><path d="M52 30h18l4 60H48z" fill="none" stroke="#232427" stroke-opacity=".35" stroke-width="3"/></g><rect x="52" y="52" width="14" height="6" fill="#f2b705"/></symbol>
+    <symbol id="a-tazon-espalda" viewBox="0 0 120 120"><g fill="currentColor"><path d="M29 42h-8a20 20 0 0 0 0 40h8V71h-7a9 9 0 0 1 0-18h7z"/><path d="M29 30h62v58q0 12-12 12H41q-12 0-12-12z"/></g><rect x="40" y="46" width="40" height="34" fill="#f2b705"/><path d="M44 56.2h32M44 64.7h32M44 73.2h19.2" stroke="#232427" stroke-width="3"/></symbol>
+    <symbol id="a-tazon-izq" viewBox="0 0 120 120"><g fill="currentColor"><path d="M29 30h62v58q0 12-12 12H41q-12 0-12-12z"/></g><rect x="53" y="44" width="14" height="42" rx="7" fill="none" stroke="#f2b705" stroke-width="5"/></symbol>
+    <symbol id="a-tazon-der" viewBox="0 0 120 120"><g fill="currentColor"><path d="M29 30h62v58q0 12-12 12H41q-12 0-12-12z"/></g><circle cx="60" cy="65" r="12" fill="#f2b705"/></symbol>
+    <symbol id="a-bolsa-espalda" viewBox="0 0 120 120"><g fill="currentColor"><path d="M24 44h72l6 62H18z"/><path d="M40 52V32a20 20 0 0 1 40 0v20h-8V32a12 12 0 0 0-24 0v20z"/></g><rect x="38" y="58" width="44" height="38" fill="#f2b705"/><path d="M42 69.4h36M42 78.9h36M42 88.4h21.599999999999998" stroke="#232427" stroke-width="3"/></symbol>
+    <symbol id="a-bolsa-izq" viewBox="0 0 120 120"><g fill="currentColor"><path d="M50 44h20l8 62H42z"/><path d="M56 48V20h8v28z"/></g><circle cx="60" cy="80" r="6" fill="#f2b705"/></symbol>
+    <symbol id="a-bolsa-der" viewBox="0 0 120 120"><g fill="currentColor"><path d="M50 44h20l8 62H42z"/><path d="M56 48V20h8v28z"/></g><rect x="54" y="68" width="12" height="24" fill="#f2b705"/></symbol>
+    <symbol id="a-jockey-espalda" viewBox="0 0 120 120"><g fill="currentColor"><path d="M22 82c0-62 76-62 76 0z"/></g><path d="M46 83c0-20 28-20 28 0z" fill="#232427"/><rect x="46" y="76" width="28" height="6" fill="#f2b705"/></symbol>
+    <symbol id="a-jockey-der" viewBox="0 0 120 120"><g fill="currentColor"><path d="M22 78c0-60 76-60 76 0z"/><path d="M60 78h46q10 12-4 14-24 2-42-14z"/></g><circle cx="56" cy="60" r="9" fill="#f2b705"/></symbol>
+    <symbol id="a-jockey-izq" viewBox="0 0 120 120"><g transform="matrix(-1 0 0 1 120 0)"><g fill="currentColor"><path d="M22 78c0-60 76-60 76 0z"/><path d="M60 78h46q10 12-4 14-24 2-42-14z"/></g></g><rect x="52" y="54" width="22" height="12" fill="#f2b705"/></symbol>
+    <symbol id="a-stickers-espalda" viewBox="0 0 120 120"><g fill="currentColor"><path d="M18 22h54v54H18z" transform="rotate(10 45 49)"/><circle cx="76" cy="76" r="30"/></g><path d="M62 62l28 28M76 50l26 26" stroke="#232427" stroke-opacity=".3" stroke-width="3"/></symbol>
+    <symbol id="b-polera" viewBox="0 0 120 120"><g fill="currentColor"><path d="M40 16 12 30l9 22 13-5v57h52V47l13 5 9-22-28-14c-4 12-36 12-40 0z"/></g></symbol>
+    <symbol id="b-polera-e" viewBox="0 0 120 120"><g fill="currentColor"><path d="M40 16 12 30l9 22 13-5v57h52V47l13 5 9-22-28-14c-4 5-36 5-40 0z"/></g></symbol>
+    <symbol id="b-poleron" viewBox="0 0 120 120"><g fill="currentColor"><path d="M44 34c2-16 30-16 32 0l22 8 12 46-16 4-8-26v30H34V66l-8 26-16-4 12-46z"/></g></symbol>
+    <symbol id="b-bolsa" viewBox="0 0 120 120"><g fill="currentColor"><path d="M24 32h72l6 80H18z"/><path d="M40 42V24a20 20 0 0 1 40 0v18h-8V24a12 12 0 0 0-24 0v18z"/></g></symbol>
+    <symbol id="b-tazon" viewBox="0 0 120 120"><g fill="currentColor"><path d="M29 26h62v62q0 12-12 12H41q-12 0-12-12z"/><path d="M91 42h8a20 20 0 0 1 0 40h-8V71h7a9 9 0 0 0 0-18h-7z"/></g></symbol>
+    <symbol id="b-tazon-e" viewBox="0 0 120 120"><g fill="currentColor"><path d="M29 26h62v62q0 12-12 12H41q-12 0-12-12z"/><path d="M29 42h-8a20 20 0 0 0 0 40h8V71h-7a9 9 0 0 1 0-18h7z"/></g></symbol>
+    <symbol id="i-fono" viewBox="0 0 64 64">
+      <rect x="17" y="5" width="30" height="54" rx="9" fill="#f6f5f1" stroke="#1f2023" stroke-width="4"/>
+      <rect x="23" y="15" width="18" height="30" rx="3" fill="#f2b705" stroke="#1f2023" stroke-width="3"/>
+      <circle cx="28.500" cy="26" r="2.500" fill="#1f2023"/><circle cx="35.500" cy="26" r="2.500" fill="#1f2023"/>
+      <path d="M27 33q5 6 10 0" fill="none" stroke="#1f2023" stroke-width="3" stroke-linecap="round"/>
+      <path d="M28 10h8M29 52h6" stroke="#1f2023" stroke-width="3" stroke-linecap="round"/>
+      <path d="M11 18q-6 8 0 16M53 18q6 8 0 16" fill="none" stroke="#1f2023" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <button type="button" class="icono" data-abrir="menu" aria-label="Abrir menú"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="marca" href="#/">Street Supply</a>
+    <form id="buscador" role="search">
+      <label class="oculto" for="q">Buscar productos</label>
+      <svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg>
+      <input id="q" type="search" placeholder="Buscar productos" maxlength="60" autocomplete="off">
+    </form>
+    <button type="button" class="icono" id="tema" aria-label="Cambiar color"><svg class="ico" aria-hidden="true"><use href="#i-tema"/></svg></button>
+    <button type="button" class="icono" data-abrir="carrito" id="boton-carrito" aria-label="Carrito"><svg class="ico" aria-hidden="true"><use href="#i-carrito"/></svg><span id="contador">0</span></button>
+    <button type="button" class="icono" data-abrir="login" aria-label="Perfil"><svg class="ico" aria-hidden="true"><use href="#i-perfil"/></svg></button>
+  </header>
+
+  <!-- Cinta de ofertas: edita los textos en las dos mitades por igual. -->
+  <div class="cinta">
+    <p class="oculto">Ofertas de ejemplo: 2 poleras por $22.990 y 3 packs de stickers por $7.490.</p>
+    <div class="pista" aria-hidden="true"><div class="rollo"><span>Oferta de ejemplo: 2 poleras por $22.990</span><span>Nuevos estampados</span><span>Oferta de ejemplo: 3 packs de stickers por $7.490</span><span>Street Supply</span><span>Oferta de ejemplo: 2 poleras por $22.990</span><span>Nuevos estampados</span><span>Oferta de ejemplo: 3 packs de stickers por $7.490</span><span>Street Supply</span><span>Oferta de ejemplo: 2 poleras por $22.990</span><span>Nuevos estampados</span><span>Oferta de ejemplo: 3 packs de stickers por $7.490</span><span>Street Supply</span><span>Oferta de ejemplo: 2 poleras por $22.990</span><span>Nuevos estampados</span><span>Oferta de ejemplo: 3 packs de stickers por $7.490</span><span>Street Supply</span></div></div>
+  </div>
+
+  <main id="contenido" tabindex="-1">
+    <section id="vista-portada" aria-label="Portada">
+      <section class="ofertas" aria-roledescription="carrusel" aria-label="Ofertas">
+        <div id="slide" class="slide" aria-live="polite"></div>
+        <button type="button" class="flecha izq" data-slide="-1" aria-label="Oferta anterior"><svg class="ico" aria-hidden="true"><use href="#i-izq"/></svg></button>
+        <button type="button" class="flecha der" data-slide="1" aria-label="Oferta siguiente"><svg class="ico" aria-hidden="true"><use href="#i-der"/></svg></button>
+        <div id="puntos" class="puntos"></div>
+      </section>
+      <nav class="accesos" aria-label="Accesos directos">
+        <a href="#/tienda"><strong>Tienda</strong><span>Todo lo que hay</span></a>
+        <a href="#/probador"><strong>Probador</strong><span>Crea tu estampado</span></a>
+        <a href="#/estampados"><strong>Medidas</strong><span>Tallas y cuidados</span></a>
+      </nav>
+    </section>
+
+    <section id="vista-inicio" hidden>
+      <h1 class="oculto">Tienda</h1>
+
+
+      <section aria-labelledby="t-destacados">
+        <h2 id="t-destacados">Lo que está saliendo</h2>
+        <details id="tematicas" class="tematicas">
+          <summary>Temáticas</summary>
+          <ul id="lista-tematicas"></ul>
+        </details>
+        <div class="filtros">
+          <div id="categorias" role="group" aria-label="Filtrar por categoría"></div>
+          <label>Ordenar
+            <select id="orden">
+              <option value="">Destacados</option>
+              <option value="asc">Menor precio</option>
+              <option value="desc">Mayor precio</option>
+            </select>
+          </label>
+        </div>
+        <ul id="productos" class="rejilla"></ul>
+        <p id="sin-resultados" hidden>No hay productos aquí. Prueba otra búsqueda o categoría.</p>
+      </section>
+
+      <section aria-labelledby="t-vistas">
+        <h2 id="t-vistas">Secciones más vistas</h2>
+        <ul id="secciones" class="rejilla"></ul>
+      </section>
+    </section>
+
+    <section id="vista-probador" hidden aria-labelledby="t-probador">
+      <h1 id="t-probador">Crea tu estampado</h1>
+      <p class="aviso-tipo">Esto crea un <strong>pedido personalizado</strong>: es distinto de los estampados de la tienda, se acuerda por chat antes de estampar y no tiene cambio por arrepentimiento. <a href="#/tienda">Ver los estampados de la tienda</a></p>
+      <p><button type="button" id="ayuda-probador" data-abrir="guia">¿Cómo funciona?</button></p>
+      <div class="taller">
+        <div class="mesa">
+          <svg id="lienzo" viewBox="0 0 120 120" role="group" aria-label="Prenda con el cuadro del estampado">
+            <use id="prenda" href="#b-polera"/>
+            <rect id="zona-estampa" x="34" y="34" width="52" height="70"/>
+            <rect id="estampa" x="60" y="36" width="10" height="10" tabindex="0" role="group" aria-label="Cuadro del estampado. Flechas para moverlo, Mayús y flechas para cambiar su tamaño." aria-describedby="datos-estampa"/>
+            <path id="centro-estampa" d=""/>
+            <g class="agarre" data-esq="no"><circle class="toque" r="6"/><circle class="punto" r="1.7"/></g>
+            <g class="agarre" data-esq="ne"><circle class="toque" r="6"/><circle class="punto" r="1.7"/></g>
+            <g class="agarre" data-esq="se"><circle class="toque" r="6"/><circle class="punto" r="1.7"/></g>
+            <g class="agarre" data-esq="so"><circle class="toque" r="6"/><circle class="punto" r="1.7"/></g>
+          </svg>
+        </div>
+        <form id="opciones">
+          <fieldset><legend>Prenda</legend><label><input type="radio" name="prenda" value="polera" checked><span>Polera hombre</span></label><label><input type="radio" name="prenda" value="oversize"><span>Polera oversize</span></label><label><input type="radio" name="prenda" value="mujer"><span>Polera mujer</span></label><label><input type="radio" name="prenda" value="poleron"><span>Polerón unisex</span></label><label><input type="radio" name="prenda" value="bolsa"><span>Bolsa</span></label><label><input type="radio" name="prenda" value="tazon"><span>Tazón</span></label></fieldset>
+          <fieldset id="g-talla"><legend>Talla</legend></fieldset>
+          <fieldset><legend>Lado</legend><label><input type="radio" name="cara" value="frente" checked><span>Frente</span></label><label><input type="radio" name="cara" value="espalda"><span>Espalda</span></label></fieldset>
+          <fieldset id="g-estampa" class="estampa-libre">
+            <legend>Tamaño y posición del estampado</legend>
+            <p class="ayuda">Arrastra el cuadro para moverlo y las esquinas para cambiar su tamaño. Con teclado: flechas para mover y Mayús + flechas para el tamaño. Va de a 0,5 cm.</p>
+            <div class="numeros">
+              <label>Ancho (cm) <input type="number" name="ancho" inputmode="decimal" min="1" step="0.5"></label>
+              <label>Alto (cm) <input type="number" name="alto" inputmode="decimal" min="1" step="0.5"></label>
+            </div>
+            <label class="casilla"><input type="checkbox" name="proporcion"> Mantener la proporción</label>
+            <dl id="datos-estampa"></dl>
+            <button type="button" id="reiniciar">Volver al cuadro inicial</button>
+          </fieldset>
+          <label class="campo" for="idea">Cuéntanos tu idea (opcional)</label>
+          <textarea id="idea" name="idea" rows="3" maxlength="200" placeholder="Ej: mi perro en blanco y negro, con letras abajo"></textarea>
+          <p class="ayuda"><small id="largo-idea">0/200</small> · El diseño se conversa por chat; aquí no se suben archivos.</p>
+          <p id="resumen" aria-live="polite"></p>
+          <button type="button" class="principal" id="agregar-per">Agregar personalizado al carrito</button>
+          <button type="button" id="copiar">Copiar medidas e imagen</button>
+          <button type="button" id="descargar">Descargar imagen</button>
+          <p class="ayuda"><small>El dibujo es referencial. Al copiar se incluyen las medidas, el área y una imagen de dónde queda el cuadro en la prenda. Las medidas son de la prenda en plano, en cm, y el estampado final se acuerda antes de producir.</small></p>
+        </form>
+      </div>
+      <h2>Medidas de la prenda</h2>
+      <p>Mide una prenda tuya que te quede bien, apoyada plana: el ancho de axila a axila y el largo desde el hombro. Compara con la tabla antes de elegir talla.</p>
+      <div class="tabla"><table id="medidas"></table></div>
+    </section>
+
+    <article id="vista-pagina" hidden></article>
+  </main>
+
+  <footer>
+    <p class="gigante" aria-hidden="true">Street Supply</p>
+    <nav aria-label="Información">
+      <a href="#/soporte">Soporte</a>
+      <a href="#/envios">Envíos y boletas</a>
+      <a href="#/devoluciones">Cambios y devoluciones</a>
+      <a href="#/estampados">Medidas y estampados</a>
+      <a href="#/privacidad">Privacidad y cookies</a>
+      <a href="#/terminos">Términos</a>
+    </nav>
+    <p><small>Street Supply · Razón social, RUT, dirección y correo (por completar)</small></p>
+  </footer>
+
+  <dialog id="menu" class="lateral izquierda" aria-labelledby="t-menu">
+    <button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    <h2 id="t-menu">Menú</h2>
+    <nav>
+      <a href="#/">Inicio</a>
+      <details class="tematicas submenu">
+        <summary>Tienda</summary>
+        <a href="#/tienda">Toda la tienda</a>
+        <ul id="menu-tematicas" aria-label="Temáticas"></ul>
+      </details>
+      <a href="#/probador">Probador de estampado</a>
+      <a href="#/soporte">Soporte</a>
+      <a href="#/envios">Envíos y boletas</a>
+      <a href="#/devoluciones">Cambios y devoluciones</a>
+      <a href="#/estampados">Medidas y estampados</a>
+    </nav>
+  </dialog>
+
+  <dialog id="carrito" class="lateral derecha" aria-labelledby="t-carrito">
+    <button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    <h2 id="t-carrito">Tu carrito</h2>
+    <p id="carrito-vacio">Tu carrito está vacío. Agrega algo de la tienda o crea un estampado en el probador.</p>
+
+    <section id="grupo-tienda" class="grupo" aria-labelledby="t-grupo-tienda" hidden>
+      <h3 id="t-grupo-tienda">Estampados de la tienda</h3>
+      <ul id="items"></ul>
+      <p><strong id="total"></strong></p>
+      <button type="button" class="principal" id="pagar">Continuar compra</button>
+    </section>
+
+    <section id="grupo-per" class="grupo" aria-labelledby="t-grupo-per" hidden>
+      <h3 id="t-grupo-per">Personalizados</h3>
+      <p class="ayuda">Se confirman por chat antes de estampar: ahí acordamos diseño, tamaño y precio. No tienen cambio por arrepentimiento (<a href="#/devoluciones">ver condiciones</a>).</p>
+      <ul id="items-per"></ul>
+      <button type="button" class="principal" id="cotizar">Cotizar por chat</button>
+    </section>
+  </dialog>
+
+  <dialog id="login" aria-labelledby="t-login">
+    <button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    <h2 id="t-login">Inicia sesión para continuar</h2>
+    <p id="login-producto"></p>
+    <div id="condiciones" hidden>
+      <p>El estampado puede variar en tamaño, líneas y color respecto de la foto o del archivo. Revisa <a href="#/estampados">medidas y cuidados</a>.</p>
+      <label><input type="checkbox" id="acepto"> Leí las medidas y condiciones del estampado</label>
+    </div>
+    <button type="button" class="principal" id="google">Continuar con Google</button>
+    <p id="aviso" role="status"></p>
+    <p><small>Al continuar aceptas los <a href="#/terminos">términos</a> y la <a href="#/privacidad">política de privacidad</a>.</small></p>
+  </dialog>
+
+  <dialog id="guia" aria-labelledby="t-guia">
+    <button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    <h2 id="t-guia">Cómo funciona esta sección</h2>
+    <p id="guia-paso" aria-live="polite"></p>
+    <div class="guia-pista">
+      <section class="guia-slide" aria-label="Paso 1">
+        <h3>Qué es el probador</h3>
+        <p>Aquí armas un <strong>pedido personalizado</strong>: eliges la prenda, ubicas tu estampado y nos cuentas tu idea.</p>
+        <p>En esta sección no se paga nada. Primero lo conversamos y después se produce.</p>
+      </section>
+      <section class="guia-slide" aria-label="Paso 2">
+        <h3>1. Elige la prenda</h3>
+        <ul>
+          <li><strong>Prenda:</strong> polera, polerón, bolsa o tazón.</li>
+          <li><strong>Talla:</strong> cambia las medidas de la tabla que está abajo del dibujo.</li>
+          <li><strong>Lado:</strong> frente o espalda.</li>
+        </ul>
+      </section>
+      <section class="guia-slide" aria-label="Paso 3">
+        <h3>2. Ubica y dimensiona el estampado</h3>
+        <ul>
+          <li><strong>Cuadro amarillo:</strong> arrástralo para moverlo.</li>
+          <li><strong>Esquinas:</strong> arrástralas para cambiar el tamaño.</li>
+          <li><strong>Ancho y Alto:</strong> escribe la medida exacta en centímetros.</li>
+          <li><strong>Mantener la proporción:</strong> el cuadro se agranda sin deformarse.</li>
+          <li><strong>Volver al cuadro inicial:</strong> lo deja como estaba al comenzar.</li>
+        </ul>
+        <p>Con teclado: flechas para mover y Mayús + flechas para el tamaño.</p>
+      </section>
+      <section class="guia-slide" aria-label="Paso 4">
+        <h3>3. Cuéntanos tu idea</h3>
+        <ul>
+          <li><strong>Idea:</strong> describe tu diseño: colores, texto o una referencia.</li>
+          <li><strong>Copiar medidas e imagen:</strong> copia el texto y una imagen del cuadro sobre la prenda, para pegarlos en tu chat.</li>
+          <li><strong>Descargar imagen:</strong> guarda esa imagen en tu equipo.</li>
+          <li><strong>Agregar personalizado al carrito:</strong> lo suma a "Personalizados", sin precio.</li>
+        </ul>
+      </section>
+      <section class="guia-slide" aria-label="Paso 5">
+        <h3>Por qué no se compra directo</h3>
+        <p>Un estampado personalizado no tiene precio fijo: depende del tamaño, los colores y la calidad del archivo.</p>
+        <p>Por eso se cotiza y se acuerda por chat antes de producirlo. Así ambos tenemos claro qué se va a hacer y queda constancia.</p>
+        <p>Como se hace según tus indicaciones, no tiene cambio por arrepentimiento. Si llega fallado o distinto a lo acordado, tienes la garantía legal. <a href="#/devoluciones">Ver cambios y devoluciones</a>.</p>
+      </section>
+      <section class="guia-slide" aria-label="Paso 6">
+        <h3>Cómo comunicarte con nosotros</h3>
+        <ul>
+          <li>Abre el carrito y toca <strong>Cotizar por chat</strong>: se abre WhatsApp con tu pedido. Si no se abre, el mensaje queda copiado para que lo pegues.</li>
+          <li>Adjunta la imagen con <strong>Copiar imagen</strong>, en cada pedido del carrito.</li>
+          <li>También puedes usar el botón del teléfono, abajo a la derecha.</li>
+        </ul>
+      </section>
+    </div>
+    <div class="guia-nav">
+      <button type="button" id="guia-atras">Atrás</button>
+      <div id="guia-puntos" role="group" aria-label="Pasos"></div>
+      <button type="button" class="principal" id="guia-sig">Siguiente</button>
+    </div>
+    <p class="guia-pie">¿Tienes problemas? Revisa <a href="#/soporte">Soporte</a>.</p>
+  </dialog>
+
+  <dialog id="detalle" aria-labelledby="t-detalle">
+    <button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    <div id="ficha"></div>
+  </dialog>
+
+  <a id="fono" href="#/soporte" aria-label="Escríbenos por WhatsApp">
+    <span>¡Escríbenos!</span>
+    <svg aria-hidden="true"><use href="#i-fono"/></svg>
+  </a>
+  <p id="toast" role="status"></p>
+  <button type="button" id="subir" class="icono" aria-label="Volver arriba" hidden><svg class="ico" aria-hidden="true"><use href="#i-arriba"/></svg></button>
+
+  <aside id="cookies" aria-label="Aviso de cookies" hidden>
+    <p>Usamos cookies necesarias para que la tienda funcione. Las de analítica solo si las aceptas. <a href="#/privacidad">Más información</a></p>
+    <button type="button" data-cookies="necesarias">Solo necesarias</button>
+    <button type="button" data-cookies="todas">Aceptar todas</button>
+  </aside>
+</body>
+</html>

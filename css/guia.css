@@ -1,0 +1,32 @@
+/* Guía del probador: ventana con pasos. */
+#guia { width:min(92vw, 560px); touch-action:pan-y; }
+#guia h2 { margin:0 0 .25rem; font-size:1.6rem; text-transform:uppercase; }
+#guia-paso { margin:0; font-size:.9rem; color:var(--suave); }
+.guia-pista { display:grid; margin:.75rem 0 1rem; overflow:hidden; }
+.guia-slide { grid-area:1 / 1; padding:.25rem .25rem .25rem 0; transition:opacity .35s ease, translate .35s ease, visibility .35s; }
+.guia-slide[data-estado="antes"] { opacity:0; translate:-48px 0; visibility:hidden; }
+.guia-slide[data-estado="despues"] { opacity:0; translate:48px 0; visibility:hidden; }
+.guia-slide h3 { margin:0 0 .6rem; font-size:1.35rem; text-transform:uppercase; }
+.guia-slide p { margin:0 0 .6rem; }
+.guia-slide ul { margin:0 0 .6rem; padding-left:1.1rem; display:grid; gap:.4rem; }
+.guia-slide li::marker { color:var(--pintura); }
+.guia-nav { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.guia-nav > button { width:auto; padding-inline:.8rem; }
+#guia-puntos { display:flex; gap:.4rem; }
+#guia-puntos button { width:12px; height:12px; min-height:0; padding:0; border-radius:50%; background:var(--borde); border-color:var(--borde); opacity:.35; }
+#guia-puntos button[aria-current="true"] { background:var(--pintura); opacity:1; }
+#guia-puntos button:hover:not(:disabled) { translate:0 0; box-shadow:none; }
+.guia-pie { margin:1rem 0 0; padding-top:.75rem; border-top:2px dashed var(--borde); font-size:.95rem; }
+#ayuda-probador { margin:.25rem 0 1rem; }
+@media (prefers-reduced-motion:reduce) { .guia-slide { transition:none; } }
+@media (pointer:coarse) { #guia-puntos { gap:.45rem; } #guia-puntos button { width:14px; height:14px; } }
+@media (max-width:640px) {
+  #guia { padding:1rem; }
+  #guia h2 { font-size:1.25rem; padding-right:2.5rem; }
+  .guia-pista { margin:.5rem 0; }
+  .guia-slide h3 { font-size:1.1rem; margin-bottom:.4rem; }
+  .guia-slide { font-size:.95rem; }
+  .guia-slide ul { gap:.3rem; }
+  .guia-pie { margin-top:.6rem; padding-top:.5rem; font-size:.9rem; }
+}
+@media (max-width:400px) { .guia-nav > button { padding-inline:.55rem; } #guia-puntos { gap:.3rem; } }

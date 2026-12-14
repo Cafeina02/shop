@@ -1,0 +1,23 @@
+/* Portada: carrusel de ofertas y accesos grandes. */
+.ofertas { position:relative; background:var(--asfalto) url(../grano.svg); color:#f6f5f1; overflow:hidden; }
+.ofertas::after { content:""; position:absolute; left:0; right:0; bottom:0; height:34px; background:repeating-linear-gradient(90deg, #ecebe6 0 38px, transparent 38px 68px); opacity:.85; }
+.slide { min-height:340px; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:2rem 4.5rem 5rem; }
+.slide > * { animation:entrar .5s ease both; }
+.slide h2 { margin:0 0 .5rem; font-size:clamp(2.2rem, 6vw, 4rem); text-transform:uppercase; line-height:1.05; }
+.slide p { margin:0 0 1rem; }
+.slide .principal { width:auto; border-color:var(--pintura); }
+.slide .arte { width:min(34%, 240px); aspect-ratio:1; color:#d8d7d2; rotate:-4deg; }
+@keyframes entrar { from { opacity:0; transform:translateX(var(--desde, 24px)); } }
+.flecha { position:absolute; top:42%; width:40px; height:40px; padding:0; color:#1f2023; background:#f6f5f1; }
+.izq { left:.7rem; } .der { right:.7rem; }
+.puntos { position:absolute; z-index:1; bottom:42px; width:100%; display:flex; justify-content:center; gap:.5rem; }
+.puntos button { width:26px; height:8px; padding:0; border:0; background:#77787d; }
+.puntos button[aria-current="true"] { background:var(--pintura); }
+#vista-portada { margin:-1rem calc(50% - 50vw) 0; }
+#vista-portada .slide { min-height:calc(100svh - 190px); flex-direction:column; justify-content:center; text-align:center; padding:1.5rem 4.5rem 5.5rem; }
+#vista-portada .slide .arte { order:-1; width:min(70%, 46svh); }
+#vista-portada .slide h2 { font-size:clamp(2.6rem, 9vw, 7rem); }
+.accesos { display:grid; grid-template-columns:repeat(3, 1fr); }
+.accesos a { display:grid; padding:2rem 1.25rem; text-decoration:none; border:1px solid var(--borde); transition:background-color .2s, color .2s; }
+.accesos a:hover { background:var(--pintura); color:#1f2023; }
+.accesos strong { font:700 clamp(2rem, 5vw, 3.8rem)/1.1 Titular, system-ui, sans-serif; text-transform:uppercase; }

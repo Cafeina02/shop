@@ -1,0 +1,16 @@
+/* Carrito: estampados de la tienda y personalizados. */
+#items { list-style:none; padding:0; }
+#items li { display:grid; grid-template-columns:48px 1fr auto; gap:.25rem .75rem; align-items:center; padding:.75rem 0; border-bottom:1px solid var(--suave); }
+#items li.vacio { display:block; }
+#items .arte { width:48px; height:48px; grid-row:span 2; }
+.cantidad { grid-column:2 / -1; display:flex; align-items:center; gap:.6rem; }
+.cantidad button:not(.enlace) { width:30px; height:30px; padding:0; }
+.cantidad .enlace { margin-left:auto; }
+#total { font-size:1.3rem; }
+.grupo { margin-top:1.25rem; padding-top:.75rem; border-top:3px solid var(--borde); }
+.grupo h3 { margin:0 0 .25rem; font-size:1.25rem; text-transform:uppercase; }
+#items-per { list-style:none; padding:0; margin:0 0 1rem; }
+#items-per li { display:grid; grid-template-columns:48px 1fr auto; gap:.25rem .75rem; align-items:center; padding:.75rem 0; border-bottom:1px solid var(--suave); }
+#items-per .arte { width:48px; height:48px; grid-row:span 2; }
+#items-per small { grid-column:2 / -1; overflow-wrap:anywhere; }
+#items-per strong { font-family:Titular, system-ui, sans-serif; }

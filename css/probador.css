@@ -1,0 +1,55 @@
+/* Probador: lienzo, opciones y tabla de medidas. */
+#probador h2 { margin-bottom:.25rem; }
+.taller { display:grid; grid-template-columns:1.2fr 1fr; background:var(--panel); border:2px solid var(--borde); }
+.mesa { display:grid; place-items:center; padding:1.5rem; background:var(--asfalto) url(../grano.svg); color:#d8d7d2; }
+.mesa svg { width:100%; max-width:420px; aspect-ratio:1; }
+#lienzo { user-select:none; -webkit-user-select:none; }
+#estampa { fill:var(--pintura); fill-opacity:.88; stroke:#1f2023; stroke-width:.6; stroke-dasharray:2 1.5; cursor:move; touch-action:none; }
+#estampa:focus-visible { outline:3px solid #f6f5f1; outline-offset:2px; }
+#lienzo.arrastrando #estampa { cursor:grabbing; }
+#zona-estampa { fill:none; stroke:#f6f5f1; stroke-opacity:.35; stroke-width:.4; stroke-dasharray:1 2; pointer-events:none; }
+#centro-estampa { fill:none; stroke:#1f2023; stroke-width:.5; pointer-events:none; }
+.agarre { cursor:nwse-resize; touch-action:none; }
+.agarre[data-esq="ne"], .agarre[data-esq="so"] { cursor:nesw-resize; }
+.agarre .toque { fill:transparent; }
+.agarre .punto { fill:#f6f5f1; stroke:#1f2023; stroke-width:.6; r:1.7px; }
+#opciones { padding:1.25rem; min-width:0; }
+#opciones fieldset { border:0; padding:0; margin:0 0 1rem; display:flex; flex-wrap:wrap; gap:.4rem; }
+#opciones legend { font:700 1.1rem Titular, system-ui, sans-serif; margin-bottom:.4rem; }
+#opciones label { position:relative; cursor:pointer; }
+#opciones input { position:absolute; opacity:0; }
+#opciones span { display:block; padding:.4rem .85rem; border:2px solid var(--borde); border-radius:3px; font-family:Titular, system-ui, sans-serif; }
+#opciones input:checked + span { background:var(--pintura); color:#1f2023; }
+#opciones input:focus-visible + span { outline:3px solid var(--pintura); outline-offset:3px; }
+#resumen { font-weight:700; }
+#contenido:focus { outline:none; }
+#t-probador { font-size:clamp(2.4rem, 7vw, 4.5rem); text-transform:uppercase; margin:1.5rem 0 .75rem; }
+#vista-probador h2 { margin:2.5rem 0 .5rem; font-size:1.9rem; }
+.aviso-tipo { max-width:70ch; margin:0 0 1.25rem; padding:.7rem 1rem; background:var(--panel); border-left:6px solid var(--pintura); }
+.ayuda { font-size:.9rem; margin:.5rem 0; }
+.campo { display:block; margin-bottom:.4rem; font:700 1.1rem Titular, system-ui, sans-serif; cursor:default; }
+#idea { width:100%; resize:vertical; min-height:5rem; padding:.6rem .8rem; border:2px solid var(--borde); border-radius:3px; background:var(--fondo); color:var(--texto); font:inherit; }
+#opciones #largo-idea { display:inline; padding:0; border:0; }
+#opciones button { width:100%; margin-top:.5rem; }
+.tabla { overflow-x:auto; }
+#medidas { border-collapse:collapse; width:100%; max-width:560px; background:var(--panel); }
+#medidas caption { text-align:left; padding:.4rem 0; font:700 1.1rem Titular, system-ui, sans-serif; }
+#medidas th, #medidas td { padding:.55rem .9rem; border:2px solid var(--borde); text-align:left; }
+#medidas thead th { background:var(--asfalto); color:#f6f5f1; font-family:Titular, system-ui, sans-serif; font-weight:500; }
+#medidas tr[aria-current="true"] { background:var(--pintura); color:#1f2023; font-weight:700; }
+
+/* Tamaño libre del estampado */
+#opciones .estampa-libre { display:block; }
+#opciones .numeros { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-bottom:.6rem; }
+#opciones .numeros label { display:grid; gap:.2rem; font-family:Titular, system-ui, sans-serif; }
+#opciones .numeros input, #opciones .casilla input { position:static; opacity:1; }
+#opciones .numeros input { width:100%; padding:.45rem .6rem; border:2px solid var(--borde); border-radius:3px; background:var(--panel); font-family:inherit; }
+#opciones .casilla { display:flex; gap:.5rem; align-items:center; margin-bottom:.75rem; font-family:Titular, system-ui, sans-serif; }
+#opciones .casilla input { width:1.2rem; height:1.2rem; accent-color:var(--pintura); }
+#datos-estampa { display:grid; grid-template-columns:auto 1fr; gap:.15rem .9rem; margin:0 0 .5rem; font-size:.95rem; }
+#datos-estampa dt { font-family:Titular, system-ui, sans-serif; }
+#datos-estampa dd { margin:0; font-variant-numeric:tabular-nums; }
+@media (min-width:641px) {
+  .mesa { align-items:start; }
+  .mesa svg { position:sticky; top:5.5rem; }
+}
